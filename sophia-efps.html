@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/sophia-efps.png">
+    <title>SOPHIA EFPS | STRIPs Eletrônicas e Gestão do Tráfego de Aeródromo</title>
+    <meta name="description" content="SOPHIA EFPS é uma plataforma de STRIPs eletrônicas para gestão do tráfego de aeródromo, com posições integradas, AMHS e OLDI, mensagens DEP/ARR automáticas, OPMET, LRO, auditoria, estatísticas e apoio à tarifação.">
+    <meta property="og:title" content="SOPHIA EFPS | Electronic Flight Progress Strip">
+    <meta property="og:description" content="Quadro operacional de STRIPs eletrônicas com coordenação entre posições, integração aeronáutica, registros e estatísticas.">
+    <meta property="og:image" content="img/sophia-efps.png">
+    <meta property="og:type" content="website">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background: #020617; color: #fff; }
+        .glass-card { background: rgba(15,23,42,.78); border: 1px solid rgba(148,163,184,.18); backdrop-filter: blur(10px); }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .language-switch { display:inline-flex; align-items:center; gap:.35rem; padding:.25rem; border-radius:999px; border:1px solid rgba(255,255,255,.08); background:rgba(15,23,42,.7); }
+        .language-option { display:inline-flex; align-items:center; gap:.35rem; padding:.45rem .7rem; border-radius:999px; color:#94a3b8; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; transition:all .3s ease; }
+        .language-option:hover,.language-option.active { color:#fff; background:rgba(16,185,129,.18); }
+        .screen { box-shadow: 0 30px 80px rgba(0,0,0,.38); }
+        .nav-dd { position: relative; }
+        .nav-dd-panel { position:absolute; top:calc(100% + .65rem); left:0; min-width:14rem; background:rgba(2,6,23,.97); border:1px solid rgba(255,255,255,.1); border-radius:.9rem; padding:.5rem; box-shadow:0 22px 50px -20px rgba(0,0,0,.85); opacity:0; visibility:hidden; transform:translateY(-6px); transition:opacity .2s ease,transform .2s ease,visibility .2s; z-index:50; }
+        .nav-dd:hover .nav-dd-panel,.nav-dd:focus-within .nav-dd-panel,.nav-dd.is-open .nav-dd-panel { opacity:1; visibility:visible; transform:translateY(0); }
+        .nav-dd-link { display:block; padding:.6rem .75rem; border-radius:.55rem; font-size:.875rem; color:#cbd5e1; transition:background .15s ease,color .15s ease; }
+        .nav-dd-link:hover { background:rgba(16,185,129,.14); color:#fff; }
+    </style>
+</head>
+<body>
+    <nav class="fixed w-full z-40 bg-slate-950/90 backdrop-blur-xl border-b border-white/10" aria-label="Início">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="flex justify-between h-16 items-center gap-3">
+                <a href="index.html" class="flex items-center space-x-2 shrink-0" aria-label="SOPHIA ATC — Início">
+                    <img src="img/sophia-atc-s.png" alt="Logo SOPHIA ATC" class="w-11 h-11 object-contain">
+                    <div class="flex flex-col"><span class="text-xl font-bold tracking-tighter">SOPHIA <span class="text-sky-400">ATC</span></span><span class="hidden lg:block text-[10px] uppercase tracking-[0.24em] text-slate-500 font-semibold">Engenharia de Sistemas para a Aviação</span></div>
+                </a>
+                <div class="flex items-center gap-2 lg:gap-3">
+                    <div class="hidden xl:flex items-center gap-5 text-sm font-medium whitespace-nowrap">
+                        <a href="index.html" class="text-slate-400 hover:text-sky-400 transition-colors">Início</a>
+                        <a href="about.html" class="text-slate-400 hover:text-sky-400 transition-colors">Sobre nós</a>
+                        <div class="nav-dd">
+                            <button type="button" class="nav-dd-toggle text-slate-400 hover:text-sky-400 transition-colors inline-flex items-center gap-1.5" aria-haspopup="true" aria-expanded="false">Soluções <i class="fa-solid fa-chevron-down text-[10px]" aria-hidden="true"></i></button>
+                            <div class="nav-dd-panel">
+                                <a href="index.html#solucoes" class="nav-dd-link">Áreas de atuação</a><div class="my-1 border-t border-white/5"></div>
+                                <a href="sophia-app.html" class="nav-dd-link">SOPHIA APP</a><a href="sophia-samuel.html" class="nav-dd-link">SOPHIA SAMUEL</a><a href="sophia-efps.html" class="nav-dd-link text-emerald-300">SOPHIA EFPS</a><a href="sophia-amhs.html" class="nav-dd-link">SOPHIA AMHS</a><a href="sophia-hermod.html" class="nav-dd-link">SOPHIA HERMOD</a>
+                            </div>
+                        </div>
+                        <a href="contato.html" class="text-slate-400 hover:text-sky-400 transition-colors">Contato</a>
+                        <a href="/helpdesk/" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-600 hover:bg-sky-500 rounded-lg transition-all shadow-lg shadow-sky-900/20"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Área do Usuário</a>
+                    </div>
+                    <div class="language-switch"><a href="sophia-efps.html" class="language-option active" aria-label="Versão em português do Brasil"><span>🇧🇷</span><span class="hidden sm:inline">Brasil</span></a><a href="en/sophia-efps.html" class="language-option" aria-label="English version"><span>🇺🇸</span><span class="hidden sm:inline">USA</span></a></div>
+                    <button id="menuBtn" class="xl:hidden text-white p-2" type="button" aria-label="Menu" aria-controls="mobileMenu"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
+                </div>
+                <div id="mobileMenu" class="hidden xl:hidden absolute top-16 left-0 w-full bg-slate-950/95 border-t border-white/10 p-6 flex flex-col space-y-4 shadow-2xl">
+                    <a href="index.html">Início</a><a href="about.html">Sobre nós</a>
+                    <div><button type="button" id="mSolucoesBtn" class="flex items-center justify-between w-full" aria-expanded="false" aria-controls="mSolucoes">Soluções <i class="fa-solid fa-chevron-down text-xs" aria-hidden="true"></i></button><div id="mSolucoes" class="hidden flex-col gap-3 mt-3 pl-4 border-l border-white/10"><a href="index.html#solucoes">Áreas de atuação</a><a href="sophia-app.html">SOPHIA APP</a><a href="sophia-samuel.html">SOPHIA SAMUEL</a><a href="sophia-efps.html" class="text-emerald-300">SOPHIA EFPS</a><a href="sophia-amhs.html">SOPHIA AMHS</a><a href="sophia-hermod.html">SOPHIA HERMOD</a></div></div>
+                    <a href="contato.html">Contato</a><a href="/helpdesk/" class="inline-flex items-center gap-2 text-sky-300"><i class="fa-solid fa-user-shield" aria-hidden="true"></i>Área do Usuário</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section class="pt-28 pb-20 relative overflow-hidden">
+            <div class="absolute top-12 -right-20 w-96 h-96 bg-emerald-500/15 blur-[130px] rounded-full"></div><div class="absolute -bottom-24 -left-24 w-96 h-96 bg-violet-500/10 blur-[130px] rounded-full"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 grid lg:grid-cols-[.82fr_1.18fr] gap-12 items-center">
+                <div>
+                    <div class="inline-flex items-center gap-3 mb-5"><img src="img/sophia-efps.png" alt="Ícone SOPHIA EFPS" class="w-16 h-16 object-contain"><p class="mono text-xs text-emerald-300 uppercase tracking-[.22em]">Electronic Flight Progress Strip</p></div>
+                    <h1 class="text-4xl lg:text-6xl font-bold mb-5">SOPHIA <span class="text-emerald-300">EFPS</span></h1>
+                    <p class="text-xl text-slate-300 mb-6">O tráfego de aeródromo organizado, coordenado e registrado em tempo real.</p>
+                    <p class="text-slate-400 leading-relaxed mb-8">Uma plataforma de STRIPs eletrônicas para posições operacionais integradas. O EFPS acompanha o voo do plano à conclusão, coordena a transferência de controle e reúne comunicação AMHS/OLDI, informação meteorológica, registros operacionais, auditoria, estatísticas e apoio à tarifação em um único ambiente.</p>
+                    <div class="flex flex-wrap gap-3"><a href="#operacao" class="px-6 py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-semibold">Conhecer a operação</a><a href="contato.html" class="px-6 py-3 border border-white/20 hover:border-emerald-400 rounded-xl font-semibold text-slate-200">Solicitar apresentação</a></div>
+                    <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"><div class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-3"><div class="mono text-xs text-emerald-300">FPL</div><div class="text-[11px] text-slate-500 mt-1">Planos de voo</div></div><div class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-3"><div class="mono text-xs text-emerald-300">STRIP</div><div class="text-[11px] text-slate-500 mt-1">Fluxo operacional</div></div><div class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-3"><div class="mono text-xs text-emerald-300">OPMET</div><div class="text-[11px] text-slate-500 mt-1">Meteorologia</div></div><div class="rounded-xl border border-white/10 bg-slate-950/60 px-3 py-3"><div class="mono text-xs text-emerald-300">LRO</div><div class="text-[11px] text-slate-500 mt-1">Registro operacional</div></div></div>
+                </div>
+                <figure class="glass-card rounded-3xl p-3 lg:p-4 screen"><img src="img/prints/efps/main.png" alt="Quadro operacional do SOPHIA EFPS com STRIPs eletrônicas distribuídas entre as posições" class="w-full rounded-2xl border border-white/10 bg-slate-950"><figcaption class="text-xs text-slate-500 text-center mt-3">Quadro operacional com fluxo, alertas, posição, pista, condição meteorológica e estado dos serviços.</figcaption></figure>
+            </div>
+        </section>
+
+        <section id="operacao" class="py-20 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-12"><p class="mono text-xs text-emerald-300 uppercase tracking-[.22em] mb-4">Consciência operacional</p><h2 class="text-3xl lg:text-4xl font-bold mb-4">Da intenção de voo ao último movimento</h2><p class="text-slate-400 leading-relaxed">O Core controla o estado operacional e valida cada evolução da STRIP. As posições enxergam as colunas correspondentes às suas funções, com previsão do tráfego que ainda chegará ao seu setor.</p></div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+                    <article class="glass-card rounded-2xl p-6"><div class="text-emerald-300 text-2xl mb-4"><i class="fa-solid fa-layer-group"></i></div><h3 class="font-bold mb-2">Fluxos configuráveis</h3><p class="text-sm text-slate-400 leading-relaxed">Partidas, chegadas, circuitos TGL e LOW, sobrevoos, trânsitos e saídas da área seguem checkpoints definidos para o órgão.</p></article>
+                    <article class="glass-card rounded-2xl p-6"><div class="text-emerald-300 text-2xl mb-4"><i class="fa-solid fa-tower-broadcast"></i></div><h3 class="font-bold mb-2">Posições integradas</h3><p class="text-sm text-slate-400 leading-relaxed">Funções CLR, GND, TWR e outras composições operam o mesmo quadro com visões, autoridade e layouts próprios.</p></article>
+                    <article class="glass-card rounded-2xl p-6"><div class="text-emerald-300 text-2xl mb-4"><i class="fa-solid fa-right-left"></i></div><h3 class="font-bold mb-2">HANDOFF coordenado</h3><p class="text-sm text-slate-400 leading-relaxed">A transferência entre posições exige proposta e aceite, com indicação visual, bloqueio durante a coordenação e registro auditável.</p></article>
+                    <article class="glass-card rounded-2xl p-6"><div class="text-emerald-300 text-2xl mb-4"><i class="fa-solid fa-triangle-exclamation"></i></div><h3 class="font-bold mb-2">Alertas no quadro</h3><p class="text-sm text-slate-400 leading-relaxed">Alertas gerais e STRIPs de alerta mantêm condições relevantes visíveis no mesmo espaço usado pela operação.</p></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-[.82fr_1.18fr] gap-10 items-start">
+                    <div><p class="mono text-xs text-sky-300 uppercase tracking-[.22em] mb-4">AMHS · ADEXP · OLDI</p><h2 class="text-3xl lg:text-4xl font-bold mb-5">Comunicação aeronáutica ligada ao fluxo operacional</h2><p class="text-slate-400 leading-relaxed mb-6">O EFPS integra a troca de mensagens ao ciclo de vida do plano e da STRIP. Mensagens ATS TAC, ADEXP e OLDI recebidas são interpretadas, correlacionadas e tratadas pelo Core, preservando a decisão operacional e o histórico do voo.</p><p class="text-slate-400 leading-relaxed">Parceiros OLDI podem ser configurados por localidade e perfil. Quando a integração está habilitada, marcadores do fluxo geram mensagens de coordenação como CRQ, PAC e INF/ARC apenas para os parceiros autorizados.</p></div>
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <article class="glass-card rounded-2xl p-6"><div class="text-sky-300 text-2xl mb-4"><i class="fa-solid fa-envelope-open-text"></i></div><h3 class="font-bold mb-2">AMHS integrado</h3><p class="text-sm text-slate-400 leading-relaxed">Envio e recepção pelo serviço AMHS, com correlação por plano, IDPLANO, origem, destino e data da operação.</p></article>
+                        <article class="glass-card rounded-2xl p-6"><div class="text-sky-300 text-2xl mb-4"><i class="fa-solid fa-arrows-left-right-to-line"></i></div><h3 class="font-bold mb-2">Coordenação OLDI</h3><p class="text-sm text-slate-400 leading-relaxed">CRQ/CRP, PAC, INF/ARC e respostas configuradas por parceiro, com diálogo, prazos e falhas visíveis na operação.</p></article>
+                        <article class="glass-card rounded-2xl p-6 sm:col-span-2"><div class="flex flex-col sm:flex-row gap-5"><div class="text-emerald-300 text-2xl"><i class="fa-solid fa-paper-plane"></i></div><div><h3 class="font-bold mb-2">DEP e ARR automáticas</h3><p class="text-sm text-slate-400 leading-relaxed">Ao atingir a etapa configurada, a STRIP gera automaticamente a mensagem DEP na decolagem real e a ARR no pouso, uma vez por voo. A hora operacional é congelada no evento e mantida mesmo quando a transmissão ocorre depois, inclusive após fila ou contingência.</p></div></div></article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.08fr_.92fr] gap-10 items-center">
+                <figure class="glass-card rounded-3xl p-3 screen"><img src="img/prints/efps/opmet.png" alt="Painel OPMET do SOPHIA EFPS com METAR e TAF decodificados" class="w-full rounded-2xl border border-white/10"></figure>
+                <div><p class="mono text-xs text-sky-300 uppercase tracking-[.22em] mb-4">OPMET integrado</p><h2 class="text-3xl lg:text-4xl font-bold mb-5">Meteorologia no contexto da posição</h2><p class="text-slate-400 leading-relaxed mb-6">O EFPS consulta o Banco OPMET de Brasília por meio do AMHS e apresenta METAR, SPECI, TAF e avisos em formato bruto e decodificado. A condição VMC/IMC pode ser atualizada automaticamente a partir do informe vigente da sede.</p><div class="grid sm:grid-cols-2 gap-3 text-sm"><div class="glass-card rounded-xl p-4"><i class="fa-solid fa-cloud-sun text-sky-300 mr-2"></i>Informe em vigor na barra superior</div><div class="glass-card rounded-xl p-4"><i class="fa-solid fa-magnifying-glass-location text-sky-300 mr-2"></i>Consulta de outros aeródromos</div><div class="glass-card rounded-xl p-4"><i class="fa-solid fa-code text-sky-300 mr-2"></i>RAW e decodificação lado a lado</div><div class="glass-card rounded-xl p-4"><i class="fa-solid fa-plane-circle-check text-sky-300 mr-2"></i>Condição associada aos movimentos</div></div></div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-[.82fr_1.18fr] gap-10 items-center">
+                    <div><p class="mono text-xs text-amber-300 uppercase tracking-[.22em] mb-4">Registro e continuidade</p><h2 class="text-3xl lg:text-4xl font-bold mb-5">O serviço documentado no próprio sistema</h2><p class="text-slate-400 leading-relaxed mb-6">O LRO eletrônico conduz abertura, equipe, divisão do turno, ocorrências, coordenação e passagem do serviço. O documento pode ser visualizado durante o preenchimento e exportado em PDF.</p><div class="space-y-3"><div class="glass-card rounded-xl p-4"><span class="font-semibold">Livro por órgão e turno</span><span class="text-slate-500 text-sm"> — titularidade, horários e responsáveis.</span></div><div class="glass-card rounded-xl p-4"><span class="font-semibold">Ocorrências estruturadas</span><span class="text-slate-500 text-sm"> — instalações, operação, equipamentos e administração.</span></div><div class="glass-card rounded-xl p-4"><span class="font-semibold">Passagem de serviço</span><span class="text-slate-500 text-sm"> — continuidade formal do registro operacional.</span></div></div></div>
+                    <figure class="glass-card rounded-3xl p-3 screen"><img src="img/prints/efps/lro.png" alt="Livro de Registro de Ocorrências eletrônico do SOPHIA EFPS" class="w-full rounded-2xl border border-white/10"></figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mb-10"><p class="mono text-xs text-violet-300 uppercase tracking-[.22em] mb-4">Informação compartilhada</p><h2 class="text-3xl lg:text-4xl font-bold mb-4">Referências operacionais ao alcance de todas as posições</h2><p class="text-slate-400 leading-relaxed">O bloco de anotações do órgão centraliza frequências, telefones e notas formatadas. Alterações são versionadas para evitar que uma posição sobrescreva silenciosamente o trabalho de outra.</p></div>
+                <figure class="glass-card rounded-3xl p-3 screen"><img src="img/prints/efps/notepad.png" alt="Bloco de anotações compartilhado do SOPHIA EFPS" class="w-full rounded-2xl border border-white/10"></figure>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.15fr_.85fr] gap-10 items-center">
+                <figure class="glass-card rounded-3xl p-3 screen"><img src="img/prints/efps/estat.png" alt="Painel de estatísticas de movimentos do SOPHIA EFPS" class="w-full rounded-2xl border border-white/10"></figure>
+                <div><p class="mono text-xs text-emerald-300 uppercase tracking-[.22em] mb-4">Estatística e tarifação</p><h2 class="text-3xl lg:text-4xl font-bold mb-5">Dados operacionais que viram informação</h2><p class="text-slate-400 leading-relaxed mb-6">Os movimentos são contados pelo Core conforme as STRIPs atravessam os marcos operacionais. Períodos e filtros alimentam indicadores e gráficos, além de relatórios em PDF, CSV e XLSX.</p><ul class="space-y-3 text-sm text-slate-300"><li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>DEP, ARR, TGL, LOW, OVF, TRA, OUT e demais movimentos previstos</li><li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Relatório estatístico e formulário IEPV 100-34</li><li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Movimentação do Grupo II para a ANAC em apoio à tarifação, com decolagens e pousos em hora local</li><li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Exportação em PDF, CSV e XLSX para conferência e processamento administrativo</li><li><i class="fa-solid fa-circle-check text-emerald-400 mr-2"></i>Filtros por período, operação, regra de voo, condição e aeronave</li></ul></div>
+            </div>
+        </section>
+
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-12"><p class="mono text-xs text-sky-300 uppercase tracking-[.22em] mb-4">Arquitetura operacional</p><h2 class="text-3xl lg:text-4xl font-bold mb-4">Implantação compatível com a dimensão do órgão</h2><p class="text-slate-400 leading-relaxed">A mesma experiência operacional pode atender desde uma estação autônoma até várias CWPs conectadas a serviços centrais.</p></div>
+                <div class="grid md:grid-cols-3 gap-5"><article class="glass-card rounded-2xl p-7"><i class="fa-solid fa-desktop text-emerald-300 text-2xl"></i><h3 class="font-bold text-xl mt-4 mb-2">Local</h3><p class="text-sm text-slate-400 leading-relaxed">Aplicação e dados na própria estação, com servidor vinculado exclusivamente ao loopback.</p></article><article class="glass-card rounded-2xl p-7"><i class="fa-solid fa-server text-emerald-300 text-2xl"></i><h3 class="font-bold text-xl mt-4 mb-2">STANDALONE</h3><p class="text-sm text-slate-400 leading-relaxed">Operação completa na estação, inclusive em pares primária/backup, com mecanismos de contingência e reconciliação.</p></article><article class="glass-card rounded-2xl p-7"><i class="fa-solid fa-network-wired text-emerald-300 text-2xl"></i><h3 class="font-bold text-xl mt-4 mb-2">Centralizado</h3><p class="text-sm text-slate-400 leading-relaxed">Múltiplas posições, supervisão e PostgreSQL, com acesso remoto autenticado por certificados e alta disponibilidade opcional.</p></article></div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-gradient-to-br from-emerald-950/70 to-slate-950">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center"><img src="img/sophia-efps.png" alt="SOPHIA EFPS" class="w-24 h-24 object-contain mx-auto mb-5"><h2 class="text-3xl lg:text-4xl font-bold mb-5">Uma visão comum para a operação do aeródromo</h2><p class="text-slate-400 leading-relaxed max-w-3xl mx-auto mb-8">STRIPs, coordenação, meteorologia, registros e estatísticas reunidos para reduzir a fragmentação da informação e preservar a rastreabilidade de cada ação.</p><a href="contato.html" class="inline-flex px-6 py-3 bg-emerald-600 hover:bg-emerald-500 rounded-xl font-semibold">Falar com a SOPHIA ATC</a></div>
+        </section>
+    </main>
+
+    <footer class="py-20 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr] mb-12"><div><a href="index.html" class="flex items-center space-x-2 mb-4"><img src="img/sophia-atc-s.png" alt="Logo SOPHIA ATC" class="w-10 h-10 object-contain"><span class="text-2xl font-bold">SOPHIA <span class="text-sky-400">ATC</span></span></a><p class="text-slate-500 text-xs max-w-sm">Engenharia dedicada à segurança da navegação aérea e à modernização de infraestruturas críticas.</p></div><div class="text-sm text-slate-500"><h5 class="font-bold mb-4 text-slate-300">Navegação</h5><div class="flex flex-col gap-2"><a href="index.html" class="hover:text-sky-400">Início</a><a href="about.html" class="hover:text-sky-400">Sobre Nós</a><a href="sophia-app.html" class="hover:text-sky-400">SOPHIA APP</a><a href="sophia-samuel.html" class="hover:text-sky-400">SOPHIA SAMUEL</a><a href="sophia-efps.html" class="hover:text-emerald-300">SOPHIA EFPS</a><a href="sophia-amhs.html" class="hover:text-sky-400">SOPHIA AMHS</a><a href="sophia-hermod.html" class="hover:text-sky-400">SOPHIA HERMOD</a><a href="contato.html" class="hover:text-sky-400">Contato</a></div></div><div class="text-sm text-slate-500"><h5 class="font-bold mb-4 text-slate-300">Suporte</h5><div class="flex flex-col gap-3"><a href="/helpdesk/" class="inline-flex items-center gap-2 text-sky-300 hover:text-sky-200"><i class="fa-solid fa-user-shield"></i>Área do Usuário</a><a href="mailto:contato@sophiaatc.com.br" class="hover:text-sky-400">contato@sophiaatc.com.br</a></div></div></div>
+            <div class="border-t border-white/5 pt-8"><p class="text-[10px] text-slate-600 max-w-3xl mb-4 leading-relaxed">SOPHIA ATC desenvolve sistemas e soluções de engenharia voltados à navegação aérea e a ambientes operacionais críticos. Este material possui caráter técnico-institucional.</p><div class="flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] text-slate-600 uppercase tracking-widest"><span>&copy; 2026 SOPHIA ATC Systems Engineering. Todos os direitos reservados.</span><span>CNPJ 67.177.100/0001-69</span></div></div>
+        </div>
+    </footer>
+    <script>
+        const btn=document.getElementById('menuBtn');const menu=document.getElementById('mobileMenu');if(btn&&menu){btn.addEventListener('click',()=>menu.classList.toggle('hidden'));}
+        document.querySelectorAll('.nav-dd').forEach(dd=>{const toggle=dd.querySelector('.nav-dd-toggle');if(!toggle)return;toggle.addEventListener('click',()=>{const open=dd.classList.toggle('is-open');toggle.setAttribute('aria-expanded',open?'true':'false');});});
+        document.addEventListener('click',e=>document.querySelectorAll('.nav-dd.is-open').forEach(dd=>{if(!dd.contains(e.target)){dd.classList.remove('is-open');dd.querySelector('.nav-dd-toggle')?.setAttribute('aria-expanded','false');}}));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.nav-dd.is-open').forEach(dd=>{dd.classList.remove('is-open');dd.querySelector('.nav-dd-toggle')?.setAttribute('aria-expanded','false');});});
+        const mobileSolutionsBtn=document.getElementById('mSolucoesBtn');const mobileSolutions=document.getElementById('mSolucoes');if(mobileSolutionsBtn&&mobileSolutions){mobileSolutionsBtn.addEventListener('click',()=>{const open=mobileSolutions.classList.toggle('hidden')===false;mobileSolutions.classList.toggle('flex',open);mobileSolutionsBtn.setAttribute('aria-expanded',open?'true':'false');});}
+    </script>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+</body>
+</html>
