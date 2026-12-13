@@ -1,0 +1,103 @@
+.sophia-cookie-banner,
+.sophia-cookie-settings {
+  position: fixed;
+  z-index: 9999;
+  font: 14px/1.45 Inter, system-ui, sans-serif;
+}
+
+.sophia-cookie-banner[hidden],
+.sophia-cookie-settings[hidden] {
+  display: none !important;
+}
+
+.sophia-cookie-banner {
+  right: 20px;
+  bottom: 20px;
+  left: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  color: #f8fafc;
+  background: #101827;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px #0009;
+}
+
+.sophia-cookie-banner strong {
+  display: block;
+  font-size: 16px;
+}
+
+.sophia-cookie-banner p {
+  margin: 3px 0;
+  color: #cbd5e1;
+}
+
+.sophia-cookie-banner a {
+  color: #7dd3fc;
+  text-decoration: underline;
+}
+
+.sophia-cookie-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sophia-cookie-actions button,
+.sophia-cookie-settings {
+  padding: 9px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.sophia-cookie-reject {
+  color: #f8fafc;
+  background: transparent;
+  border: 1px solid #64748b;
+}
+
+.sophia-cookie-accept {
+  color: #07111e;
+  background: #38bdf8;
+  border: 1px solid #38bdf8;
+  font-weight: 700;
+}
+
+.sophia-cookie-settings {
+  right: 18px;
+  bottom: 18px;
+  color: #e2e8f0;
+  background: #101827;
+  border: 1px solid #475569;
+}
+
+.sophia-cookie-actions button:focus-visible,
+.sophia-cookie-settings:focus-visible,
+.sophia-cookie-banner a:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 620px) {
+  .sophia-cookie-banner {
+    display: block;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    padding: 16px;
+  }
+
+  .sophia-cookie-actions {
+    margin-top: 14px;
+  }
+
+  .sophia-cookie-actions button {
+    flex: 1;
+  }
+}
